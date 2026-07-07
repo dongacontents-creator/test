@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>확 달라진! 사회 콘텐츠 전시회</title>
+<style>
+body {
+    margin:0;
+    font-family: Arial, sans-serif;
+    color:#222;
+    scroll-behavior: smooth;
+    background: url('images/background.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+header {
+    text-align:center;
+    padding:30px 20px;
+    color:#fff;
+    font-size:40px;
+}
+.menu-intro {
+    text-align: center;
+    color: #fff; /* 흰색 */
+    font-size: 25px;
+    font-weight: bold;
+    margin: 25px 0 10px;
+}
+.menu-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:5px;
+    max-width:900px;
+    margin:30px auto;
+}
+.menu-grid button {
+    padding:20px;
+    font-size:18px;
+    border-radius:12px;
+    border:2px solid #444;
+    background-color:#f4f4f4;
+    cursor:pointer;
+    transition:0.2s;
+/* ↓ 아이콘 + 텍스트를 가로로 나란히 하고 간격 추가 */
+    display: flex;
+    align-items: center;
+justify-content: center;
+    gap: 10px;
+font-weight: bold;
+}
+.menu-grid button:hover { background:#444; color:#fff; }
+.menu-grid button img.menu-icon {
+    width: 30px;        /* 고정 크기 */
+    height: 30px;
+    object-fit: contain; /* 비율 유지 */
+}
+#music-player {
+  background: rgba(255,255,255,0.95);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  margin: 20px auto;
+  
+  width: 1000px !important; /* 부모 폭에 상관없이 강제 적용 */
+  max-width: none;          /* 상위 max-width 제한 해제 */
+  border-radius: 12px;
+}
+
+.track-info { display:flex; align-items:center; gap:12px; }
+.track-info img { width:50px; height:50px; border-radius:8px; object-fit:cover; }
+.track-info div { text-align:left; }
+.track-info #track-title { font-weight:bold; }
+.track-info #track-subtitle { font-size:0.9em; color:#555; }
+
+.progress-container { display:flex; align-items:center; gap:8px; }
+#progress-bar { -webkit-appearance:none; width:150px; height:5px; border-radius:5px; background:#ccc; cursor:pointer; }
+#progress-bar::-webkit-slider-thumb { -webkit-appearance:none; width:12px; height:12px; background:#444; border-radius:50%; cursor:pointer; margin-top:-4px; }
+#time-display { font-size:0.8em; color:#333; min-width:60px; white-space: nowrap;}
+
+.controls-row { display:flex; gap:10px; }
+.controls-row button { background:#444; border:none; color:#fff; border-radius:6px; padding:6px 10px; cursor:pointer; font-size:18px; }
+.controls-row button:hover{ background:#666; }
+
+#track-list {
+    display:flex; 
+    gap:10px; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    margin:10px 0;
+}
+.track-btn {
+    padding:6px 12px;
+    border:2px solid #444;
+    border-radius:8px;
+    background:#f4f4f4;
+    cursor:pointer;
+    transition:0.2s;
+    font-size:14px;
+}
+.track-btn:hover { background:#444; color:#fff; }
+.track-btn.active { background:#444; color:#fff; font-weight:bold; }
+
+section {
+    padding:100px 20px 40px;
+    margin:20px auto;
+    max-width:1000px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.95);
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+h2 { text-align:center; margin-bottom:20px; }
+
+.slider, .gif-container, .iframe-container {
+    width:90%; max-width:720px; margin:20px auto; position:relative;
+}
+.slides .slide-wrapper { position: relative; display:none; }
+.slides .slide-wrapper.active { display:block; }
+.slides img { width:100%; border-radius:10px; display:block; }
+.ppt-label {
+    position:absolute;
+    top:8px; left:8px;
+    background: rgba(255, 200, 0, 0.85);
+    color:#000; font-weight:bold; font-size:18px;
+    padding:4px 8px; border-radius:6px;
+}
+.new-label {
+    position: absolute;
+    top: 8px;
+    right: 8px; /* 오른쪽 상단 위치 */
+    background: rgba(0, 150, 255, 0.85); /* 원하는 배경색 */
+    color: #fff;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+.nav-btn {
+    position:absolute; top:50%; transform:translateY(-50%);
+    font-size:28px; background:rgba(0,0,0,0.35);
+    color:#fff; border:none; padding:6px 10px; border-radius:6px; cursor:pointer;
+}
+.prev{ left:10px; } .next{ right:10px; }
+.tab-buttons { text-align:center; margin-top:10px; }
+.tab-buttons button { border:none; width:10px; height:10px; border-radius:50%; background:#ccc; margin:0 6px; cursor:pointer; }
+.tab-buttons button.active{ background:#333; width:12px; height:12px; }
+.gif-container img, .iframe-container iframe, .iframe-container video { width:100%; border-radius:8px; display:block; border:2px solid #ddd; margin-bottom:20px; }
+.iframe-container iframe{ min-height:400px; }
+
+@media(max-width:720px){
+    .menu-grid{ grid-template-columns:repeat(2,1fr); }
+    .nav-btn{ font-size:22px; padding:4px 8px; }
+}
+/* 반짝이는 텍스트 효과 */
+.shiny-text {
+  position: relative;
+  display: inline-block;
+  color: #fff;
+  font-weight: bold;
+  font-size: 22px;
+  overflow: hidden;
+}
+
+.shiny-text::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+}
+
+.shiny-text::before {
+  animation: shine 2s infinite;
+}
+
+@keyframes shine {
+  0% { left: -75%; }
+  100% { left: 125%; }
+}
+#track-lyrics {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #555;
+  max-height: 150px;
+  overflow-y: auto;
+  line-height: 1.4;
+text-align: center;
+}
+.extra-label {
+  display: inline-block;
+  background-color: #ccc;
+  color: #333;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-left: 6px;
+}
+</style>
+</head>
+<body>
+
+<header style="display:flex; align-items:center; justify-content:center; gap:20px; padding:20px;">
+  <img src="images/header-image.png" 
+       alt="전시회 이미지"
+       style="width:1000px; height:auto; border-radius:12px;">
+</header>
+<!-- 🔽 전시회 미리보기 제목 + MP4 자동재생 영상으로 변경 -->
+<div style="text-align:center; margin:30px 0;">
+  <h2 style="margin-bottom:12px; font-size:24px; color:#000;">🚗 두랑단 활동 모아보기</h2>
+  <video 
+id="main-video" src="video/main-preview.mp4" autoplay muted loop playsinline style="width:90%; max-width:800px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.25);"
+    src="video/main-preview.mp4" 
+    autoplay 
+    muted 
+    loop 
+    playsinline 
+    style="width:90%; max-width:800px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.25);">
+    브라우저가 video 태그를 지원하지 않습니다.
+  </video>
+</div>
+<!-- 🔽 보물 같은 콘텐츠 안내 + GIF -->
+<div style="text-align:center; margin:50px 0;">
+  <!-- 안내 텍스트 -->
+  <h2 style="margin-bottom:12px; font-size:24px; color:#000;">
+    💎 보물같은 콘텐츠 고수들의 비법을 모두 담았어요!
+  </h2>
+<!-- GIF 이미지: 크게, 테두리/그림자 제거 -->
+  <div style="margin:0 auto; max-width:900px;">
+    <img src="gif/treasure.gif" alt="보물 콘텐츠 GIF" style="width:100%; height:auto;">
+  </div>
+</div>
+
+  
+
+<div style="text-align:center; margin:50px 0; color:#000; font-size:24px; font-weight:bold;">
+  🎵 먼저, 학습송을 감상하며 관람 포인트를 살펴볼까요?
+</div>
+
+<!-- 🎵 클래식 은색 MP3 플레이어 -->
+<div id="music-player">
+  <div class="track-info">
+    <img id="track-thumb" src="music/thumb1.jpg" alt="Track Thumbnail">
+    <div>
+      <div id="track-title">두클래스X쏭해쌤 학습송</div>
+<div id="track-lyrics"></div> <!-- ★ 여기가 새 가사 영역 -->
+    </div>
+  </div>
+
+  <!-- 여기서 progress-container + controls-row 합침 -->
+  <div class="player-row">
+    <button id="prev-btn">⏮️</button>
+    <button id="play-btn">▶️</button>
+    <button id="next-btn">⏭️</button>
+    <input type="range" id="progress-bar" value="0" min="0" max="100">
+    <span id="time-display">00:00 / 00:00</span>
+  </div>
+
+
+  <div id="track-list">
+    <button data-index="0" class="track-btn active">우리 주변의 장소</button>
+    <button data-index="1" class="track-btn">생활에 도움을 주는 장소</button>
+    <button data-index="2" class="track-btn">시간의 흐름과 역사</button>
+    <button data-index="3" class="track-btn">과거의 모습을 알 수 있는 흔적</button>
+  </div>
+
+  <audio id="audio" src="music/track1.mp3"></audio>
+</div>
+
+<!-- 🎨 은색 MP3 디자인 CSS -->
+<style>
+/* 🎧 본체 스타일 */
+#music-player {
+  background: linear-gradient(145deg, #dcdcdc, #f0f0f0);
+  border-radius: 25px;
+  padding: 25px;
+  max-width: 600px;
+  margin: 40px auto;
+  text-align: center;
+  color: #111;
+  box-shadow:
+    inset 2px 2px 5px rgba(255,255,255,0.8),
+    inset -2px -2px 5px rgba(0,0,0,0.2),
+    0 10px 25px rgba(0,0,0,0.3);
+  position: relative;
+  font-family: 'Segoe UI', sans-serif;
+}
+  /* 새로운 일렬 배치용 CSS 추가 */
+  .player-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .player-row button {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    /* 기존 버튼 스타일과 동일하게 유지 */
+  }
+
+  #progress-bar {
+    width: 180px;
+    height: 6px;
+  }
+/* 💡 LED 표시등 */
+#music-player::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle, #00c3ff 30%, #0077ff 70%, transparent 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 6px #00c3ff;
+  animation: blink 1.5s infinite alternate;
+}
+@keyframes blink {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+/* 앨범 영역 */
+#music-player .track-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+#music-player #track-thumb {
+  width: 300px;
+  height: 200px;
+  border-radius: 12px;
+  border: 3px solid #aaa;
+  box-shadow:
+    0 0 10px rgba(0,0,0,0.4),
+    inset 0 0 6px rgba(255,255,255,0.5);
+  object-fit: containr;
+}
+#track-title {
+  font-weight: bold;
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+#track-subtitle {
+  font-size: 13px;
+  color: #555;
+}
+
+/* 진행 바 */
+.progress-container {
+  margin: 18px 0 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+width:100%;
+}
+#progress-bar {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 240px;
+  height: 6px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #7ac0ff, #1b72ff);
+  cursor: pointer;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+}
+#progress-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 30%, #ccc 100%);
+  border: 1px solid #888;
+  box-shadow:
+    0 0 5px rgba(0,128,255,0.6),
+    inset 0 0 4px rgba(255,255,255,0.7);
+}
+#time-display {
+  font-size: 12px;
+  color: #444;
+}
+
+/* 컨트롤 버튼 */
+.controls-row {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 12px;
+}
+.controls-row button {
+  background: radial-gradient(circle at top left, #f8f8f8, #bcbcbc);
+  border: 1px solid #999;
+  color: #222;
+  font-size: 18px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow:
+    2px 2px 5px rgba(0,0,0,0.3),
+    inset -2px -2px 5px rgba(255,255,255,0.6);
+}
+.controls-row button:hover {
+  background: radial-gradient(circle at bottom right, #b0b0b0, #e0e0e0);
+  box-shadow:
+    0 0 10px rgba(0,128,255,0.5),
+    inset -2px -2px 5px rgba(255,255,255,0.6);
+  transform: scale(1.05);
+}
+
+/* 트랙 리스트 */
+#track-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.track-btn {
+  background: linear-gradient(145deg, #eaeaea, #cfcfcf);
+  border: 1px solid #aaa;
+  color: #333;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.3),
+              inset -1px -1px 2px rgba(255,255,255,0.8);
+}
+.track-btn:hover {
+  background: linear-gradient(145deg, #b0d4ff, #7ac0ff);
+  color: #000;
+}
+.track-btn.active {
+  background: linear-gradient(145deg, #5fa8ff, #337eff);
+  color: #fff;
+  border: 1px solid #337eff;
+  box-shadow: inset 0 0 6px rgba(255,255,255,0.6);
+}
+#track-title {
+  text-align: center;
+  width: 100%;
+  font-weight: bold;
+  font-size: 20px;
+}
+</style><!-- 🔽 관람 포인트 텍스트 + 이미지 -->
+<div style="text-align:center; margin:20px 0; color:#222;">
+  <p style="font-size:20px; font-weight:bold; margin-bottom:12px;">
+  </p>
+ 
+  <img src="images/point-icon.png" alt="관람 포인트 아이콘" style="width:800px; height:auto;">
+</div>
+
+<div style="text-align:center; margin:50px 0; color:#000; font-size:24px; font-weight:bold;">
+  🖼️ 콘텐츠들을 한눈에 살펴볼까요?_카테고리 4개 ver
+</div>
+
+<div style="text-align:center; margin-bottom:20px;">
+  <video controls width="65%" style="border-radius:8px;" poster="images/video1-thumb.jpg" autoplay muted>
+    <source src="video/video2.mp4" type="video/mp4">
+    브라우저가 video 태그를 지원하지 않습니다.
+  </video>
+</div>
+<!-- 메뉴 안내 텍스트 -->
+<div class="menu-intro" style="color:black;">
+  🖼️ 콘텐츠들을 자세히 살펴볼까요?_카테고리 6개 ver
+</div>
+<div class="menu-grid">
+  <button onclick="scrollToSection('concept')">
+    <img src="icons/concept.png" alt="개념 아이콘" class="menu-icon" style="width: 50px; height: 50px;">
+    <span>
+      <span style="font-size: 0.8em;">수업 준비, 이걸로 OK!</span><br>
+      <span style="color: #0078D7; font-weight: 600;">차시 수업 ZONE</span>
+    </span>
+  </button>
+  <button onclick="scrollToSection('play')">
+   <img src="icons/play.png" alt="놀이 아이콘" class="menu-icon" style="width: 50px; height: 50px;">
+    <span>
+      <span style="font-size: 0.8em;">수업 활력 충전!</span><br>
+      <span style="color: #0078D7; font-weight: 600;">활동 수업 ZONE</span>
+    </span>
+  </button>
+  <button onclick="scrollToSection('integration')">
+    <img src="icons/integration.png" alt="통합 아이콘" class="menu-icon" style="width: 50px; height: 50px;">
+     <span>
+      <span style="font-size: 0.8em;">몰입력 MAX!</span><br>
+      <span style="color: #0078D7; font-weight: 600;">게임/에듀테크 ZONE</span>
+  </button>
+  <button onclick="scrollToSection('edutech')">
+    <img src="icons/edutech.png" alt="에듀테크 아이콘" class="menu-icon" style="width: 50px; height: 50px;">
+      <span>
+      <span style="font-size: 0.8em;">수업 중에 바로 쓰는</span><br>
+      <span style="color: #0078D7; font-weight: 600;">활동지/학습지 ZONE</span>
+  </button>
+  <button onclick="scrollToSection('worksheet')">
+    <img src="icons/video.png" alt="영상 아이콘" class="menu-icon" style="width: 50px; height: 50px;">
+    <span>
+      <span style="font-size: 0.8em;">수업이 살아난다!</span><br>
+      <span style="color: #0078D7; font-weight: 600;">영상 자료 ZONE</span>
+  </button>
+  <button onclick="scrollToSection('video')">
+  <img src="icons/worksheet.png" alt="학습지 아이콘" class="menu-icon" style="width: 50px; height: 50px;">
+  <span>
+    <span style="font-size: 0.8em;">마무리도 완벽하게,</span><br>
+    <span style="color: #0078D7; font-weight: 600;">평가 자료 ZONE</span>
+  </span>
+</button>
+</div>
+
+<main>
+
+<section id="concept">
+  <h2>차시 수업 ZONE</h2>
+<!-- 🔽 여기에 안내 텍스트 박스 추가 -->
+  <div class="info-box">
+   차시 수업 ZONE은 사회 수업에 바로 활용할 수 있도록 교과 내용 흐름에 맞게 구성한<br>
+다양한 유형의 차시 PPT를 만나볼 수 있는 공간입니다.
+  </div>
+    <h3>JPG 샘플</h3>
+  <div class="slider">
+    <div class="slides">
+     <div class="slide-wrapper"><img src="images/concept1.jpg"><span class="ppt-label">차시 PPT_상권쌤</span>
+<span class="new-label">#수업의 정석</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/concept2.jpg"><span class="ppt-label">차시 PPT_상권쌤</span>
+<span class="new-label">#수업의 정석</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/concept3.jpg"><span class="ppt-label">차시 PPT_행복한김선생</span>
+<span class="new-label">#스토리텔링</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/concept4.jpg"><span class="ppt-label">차시 PPT_행복한김선생</span>
+<span class="new-label">#스토리텔링</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/concept5.jpg"><span class="ppt-label">차시 PPT_제티쌤</span>
+<span class="new-label">#캔바 활용</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/concept6.jpg"><span class="ppt-label">차시 PPT_제티쌤</span>
+<span class="new-label">#캔바 활용</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/concept7.jpg"><span class="ppt-label">차시 PPT_라떼쌤</span>
+<span class="new-label">#캐릭터</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/concept8.jpg"><span class="ppt-label">차시 PPT_라떼쌤</span>
+<span class="new-label">#캐릭터</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/concept9.jpg"><span class="ppt-label">차시 PPT_저자쌤</span>
+<span class="new-label">#교과서 중심</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/concept10.jpg"><span class="ppt-label">차시 PPT_저자쌤</span>
+<span class="new-label">#교과서 중심</span> <!-- 새로 추가 --></div>
+    </div>
+    <button class="nav-btn prev">&#10094;</button>
+    <button class="nav-btn next">&#10095;</button>
+    <div class="slide-counter">1 / 10</div>
+  
+</div>
+
+  <h3>GIF 샘플</h3>
+  <div class="gif-container"><img src="gif/concept.gif"></div>
+<h3>제작 의도</h3>
+<div class="slider">
+  <div class="slides">
+    <div class="slide-wrapper active">
+      <img src="images/concept-intent.jpg" alt="제작 의도 예제">
+    </div>
+  </div>
+  <!-- 이전/다음 버튼 숨김 -->
+  <button class="nav-btn prev" style="display:none;">&#10094;</button>
+  <button class="nav-btn next" style="display:none;">&#10095;</button>
+</div>
+</section>
+
+<section id="play">
+  <h2>활동 수업 ZONE</h2>
+<!-- 🔽 여기에 안내 텍스트 박스 추가 -->
+  <div class="info-box">
+   활동 수업 ZONE은 사회와 다른 요소를 결합하여 다채로운 수업이 가능하도록 구성한<br>
+다양한 유형의 활동 PPT나 만들기 도안을 만나볼 수 있는 공간입니다. 
+</div>
+  <h3>JPG 샘플</h3>
+  <div class="slider">
+    <div class="slides">
+      <div class="slide-wrapper"><img src="images/play1.jpg"><span class="ppt-label">놀이 PPT_윰쌤</span>
+<span class="new-label">#스토리 #퀘스트</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/play2.jpg"><span class="ppt-label">놀이 PPT_윰쌤</span>
+<span class="new-label">#스토리 #퀘스트</span> <!-- 새로 추가 --></div>
+<div class="slide-wrapper"><img src="images/play3.jpg"><span class="ppt-label">놀이 PPT_기똥찬</span>
+<span class="new-label">#역할 놀이</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/play4.jpg"><span class="ppt-label">놀이 PPT_기똥찬</span>
+<span class="new-label">#역할 놀이</span> <!-- 새로 추가 --></div>
+<div class="slide-wrapper"><img src="images/play5.jpg"><span class="ppt-label">만들기 도안/영상_솜양갱</span>
+<span class="new-label">#쉽게 따라하는</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/play6.jpg"><span class="ppt-label">만들기 도안/영상_솜양갱</span>
+<span class="new-label">#쉽게 따라하는</span> <!-- 새로 추가 --></div>
+<div class="slide-wrapper"><img src="images/play7.jpg"><span class="ppt-label">주제 PPT_지나쌤</span>
+<span class="new-label">#단계별 도안</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/play8.jpg"><span class="ppt-label">주제 PPT_지나쌤</span>
+<span class="new-label">#단계별 도안</span> <!-- 새로 추가 --></div>
+<div class="slide-wrapper"><img src="images/play9.jpg"><span class="ppt-label">교과 융합 PPT_상권쌤</span>
+<span class="new-label">#국어 연계 #도덕 연계</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/play10.jpg"><span class="ppt-label">교과 융합 PPT_상권쌤</span>
+<span class="new-label">#국어 연계 #도덕 연계</span> <!-- 새로 추가 --></div>
+<div class="slide-wrapper"><img src="images/play11.jpg"><span class="ppt-label">에듀테크 활용 PPT_상권쌤</span>
+<span class="new-label">#패들렛 #캔바 #카훗</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/play12.jpg"><span class="ppt-label">에듀테크 활용 PPT_상권쌤</span>
+<span class="new-label">#패들렛 #캔바 #카훗</span> <!-- 새로 추가 --></div>
+<div class="slide-wrapper"><img src="images/play13.jpg"><span class="ppt-label">독서 연계 PPT_예쁜안쌤</span>
+<span class="new-label">#그림책 #생각 확장</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/play14.jpg"><span class="ppt-label">독서 연계 PPT_예쁜안쌤</span>
+<span class="new-label">#그림책 #생각 확장</span> <!-- 새로 추가 --></div>
+<div class="slide-wrapper"><img src="images/play15.jpg"><span class="ppt-label">독서 연계 PPT_혜바라기쌤</span>
+<span class="new-label">#단계별 활동</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/play16.jpg"><span class="ppt-label">독서 연계 PPT_혜바라기쌤</span>
+<span class="new-label">#단계별 활동</span> <!-- 새로 추가 --></div>
+<div class="slide-wrapper"><img src="images/play17.jpg"><span class="ppt-label">시의성 PPT_상권쌤</span>
+<span class="new-label">#뉴스·영상 제작</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/play18.jpg"><span class="ppt-label">시의성 PPT_상권쌤</span>
+<span class="new-label">#뉴스·영상 제작</span> <!-- 새로 추가 --></div>
+<div class="slide-wrapper"><img src="images/play19.jpg"><span class="ppt-label">활동 PPT_뭉쌤</span>
+<span class="new-label">#메타버스 탐방</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/play20.jpg"><span class="ppt-label">활동 PPT_뭉쌤</span>
+<span class="new-label">#메타버스 탐방</span> <!-- 새로 추가 --></div>
+<div class="slide-wrapper"><img src="images/play21.jpg"><span class="ppt-label">프로젝트 PPT_GUteacher</span>
+<span class="new-label">#오늘의 도구 #협업</span> <!-- 새로 추가 --></div>
+     <div class="slide-wrapper"><img src="images/play22.jpg"><span class="ppt-label">프로젝트 PPT_GUteacher</span>
+<span class="new-label">#오늘의 도구 #협업</span> <!-- 새로 추가 --></div>
+     </div>
+    <button class="nav-btn prev">&#10094;</button>
+    <button class="nav-btn next">&#10095;</button>
+    <div class="slide-counter">1 / 22</div>
+  </div>
+
+  <h3>GIF 샘플</h3>
+  <div class="gif-container">
+    <img src="gif/play.gif">
+  </div>
+</section>
+
+<section id="integration">
+  <h2>게임/에듀테크 ZONE</h2>
+<!-- 🔽 여기에 안내 텍스트 박스 추가 -->
+  <div class="info-box">
+   게임/에듀테크 ZONE은 사회 수업에 몰입도와 흥미를 더해줄 수 있도록 구성한<br>
+다양한 유형의 게임 PPT나 에듀테크를 활용한 게임을 만나볼 수 있는 공간입니다.
+</div>
+   <h3>JPG 샘플</h3>
+  <div class="slider">
+    <div class="slides">
+     <div class="slide-wrapper"><img src="images/integration1.jpg"><span class="ppt-label">차시 게임 PPT</span>
+<span class="new-label">#다양한 템플릿</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/integration2.jpg"><span class="ppt-label">차시 게임 PPT</span>
+<span class="new-label">#다양한 템플릿</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/integration3.jpg"><span class="ppt-label">단원 게임 PPT_프로게이머</span>
+<span class="new-label">#모둠 활동 #교실 놀이</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/integration4.jpg"><span class="ppt-label">단원 게임 PPT_프로게이머</span>
+<span class="new-label">#모둠 활동 #교실 놀이</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/integration5.jpg"><span class="ppt-label">ZEP QUIZ_어깨넓은쌤</span>
+<span class="new-label">#방탈출 #다양한 맵</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/integration6.jpg"><span class="ppt-label">ZEP QUIZ_어깨넓은쌤</span>
+<span class="new-label">#방탈출 #다양한 맵</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/integration7.jpg"><span class="ppt-label">Blooket_어깨넓은쌤</span>
+<span class="new-label">#퀴즈형 #실시간 랭킹</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/integration8.jpg"><span class="ppt-label">Blooket_어깨넓은쌤</span>
+<span class="new-label">#퀴즈형 #실시간 랭킹</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/integration9.jpg"><span class="ppt-label">캔버스 게임</span>
+<span class="new-label">#복습 퀴즈</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/integration10.jpg"><span class="ppt-label">캔버스 게임</span>
+<span class="new-label">#복습 퀴즈</span> <!-- 새로 추가 --></div>
+  <div class="slide-wrapper"><img src="images/integration11.jpg"><span class="ppt-label">미니 게임</span>
+<span class="new-label">#협동 게임</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/integration12.jpg"><span class="ppt-label">미니 게임</span>
+<span class="new-label">#협동 게임</span> <!-- 새로 추가 --></div>
+    </div>
+     <!-- ✅ 이 3개 버튼/카운터는 반드시 slides div 바깥, slider div 안 -->
+    <button class="nav-btn prev">&#10094;</button>
+    <button class="nav-btn next">&#10095;</button>
+    <div class="slide-counter">1 / 12</div>
+  </div>
+  <h3>GIF 샘플</h3>
+  <div class="gif-container">
+    <img src="gif/integration.gif">
+  </div>
+  <!-- ✅ 이건 slider 바깥에 있어야 함 -->
+  <h3>IFRAME 링크 샘플(ZEP QUIZ)</h3>
+  <div class="iframe-container">
+  <iframe src="https://quiz.zep.us/play/OvON0v"></iframe>
+</div>
+</section>
+
+<section id="edutech">
+  <h2>활동지/학습지 ZONE</h2>
+<!-- 🔽 여기에 안내 텍스트 박스 추가 -->
+  <div class="info-box">
+활동지/학습지 ZONE은 차시별 주요 용어나 학습 내용을 정리할 수 있도록 구성한<br>
+다양한 유형의 활동지와 학습지를 만나볼 수 있는 공간입니다.
+</div>
+  <h3>JPG 샘플</h3>
+  <div class="slider">
+    <div class="slides">
+     <div class="slide-wrapper"><img src="images/edutech1.jpg"><span class="ppt-label">단원 도입 빙고</span>
+<span class="new-label">#낱말 퀴즈</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/edutech2.jpg"><span class="ppt-label">차시 활동지</span>
+<span class="new-label">#교과서 중심</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/edutech3.jpg"><span class="ppt-label">차시 정리 학습지</span>
+<span class="new-label">#용어 사전</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/edutech4.jpg"><span class="ppt-label">주제별 활동 학습지</span>
+<span class="new-label">#프로젝트 수업</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/edutech5.jpg"><span class="ppt-label">주제별 활동 학습지</span>
+<span class="new-label">#프로젝트 수업</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/edutech6.jpg"><span class="ppt-label">비주얼씽킹 학습지</span>
+<span class="new-label">#흥미 유발</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/edutech7.jpg"><span class="ppt-label">디지털 활동지</span>
+<span class="new-label">#캔바 #보드형</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/edutech8.jpg"><span class="ppt-label">NIE-5분 사회 뉴스</span>
+<span class="new-label">#아침 활동 #교과 수업</span> <!-- 새로 추가 --></div>
+      <div class="slide-wrapper"><img src="images/edutech9.jpg"><span class="ppt-label">자동 채점 워크북</span>
+<span class="new-label">#인터랙션 #리포트</span> <!-- 새로 추가 --></div>
+    </div>
+     <!-- ✅ 이 3개 버튼/카운터는 반드시 slides div 바깥, slider div 안 -->
+    <button class="nav-btn prev">&#10094;</button>
+    <button class="nav-btn next">&#10095;</button>
+    <div class="slide-counter">1 / 9</div>
+  </div>
+  <h3>GIF 샘플</h3>
+  <div class="gif-container">
+    <img src="gif/edutech.gif">
+  </div>
+</section>
+
+<section id="worksheet">
+  <h2>영상 자료 ZONE</h2>
+<!-- 🔽 여기에 안내 텍스트 박스 추가 -->
+  <div class="info-box">
+   영상 자료 ZONE은 학습 내용을 쉽고 재미있게 이해할 수 있도록 구성한<br>
+다양한 영상 자료를 만나볼 수 있는 공간입니다.
+</div>
+   <!-- MP4 영상 -->
+<h3 style="margin-bottom:8px;">영상 샘플(딱 1분 개념 영상)</h3>
+<video controls width="72%" style="border-radius:8px; margin-bottom:20px;" 
+       poster="images/video1-thumb.jpg" autoplay muted>
+  <source src="video/video1.mp4" type="video/mp4">
+  브라우저가 video 태그를 지원하지 않습니다.
+</video>
+   <!-- MP4 영상 -->
+<h3 style="margin-bottom:8px;">영상 샘플(학습송)</h3>
+<video controls width="72%" style="border-radius:8px; margin-bottom:20px;" 
+       poster="images/video1-thumb.jpg" autoplay muted>
+  <source src="video/video3.mp4" type="video/mp4">
+  브라우저가 video 태그를 지원하지 않습니다.
+</video>
+
+  <!-- IFRAME 영상 -->
+  <h3 style="margin-bottom:8px;">IFRAME 링크 샘플(360° 영상)</h3>
+  <iframe src="https://file.douclass.com/c1/ele_soc/360/tour7/index.html" 
+          frameborder="0" allowfullscreen 
+          style="border-radius:8px; width:72%; height:350px; margin-bottom:20px;"></iframe>
+</section>
+
+<section id="video">
+  <h2>평가 자료 ZONE</h2>
+
+  <div class="info-box">
+    평가 자료 ZONE은 학습 내용을 점검하고 성취도를 확인할 수 있도록 구성한<br>
+    다양한 평가 자료를 만나볼 수 있는 공간입니다.
+  </div>
+
+  <h3>JPG 샘플</h3>
+
+  <div class="slider video-slider">
+    <div class="slides">
+      <div class="slide-wrapper"><img src="images/video1.jpg"><span class="ppt-label">단원 평가</span><span class="new-label">#개념 확인</span></div>
+      <div class="slide-wrapper"><img src="images/video2.jpg"><span class="ppt-label">수행 평가</span><span class="new-label">#과정 중심</span></div>
+      <div class="slide-wrapper"><img src="images/video3.jpg"><span class="ppt-label">서술형 평가</span><span class="new-label">#심화 학습</span></div>
+      <div class="slide-wrapper"><img src="images/video4.jpg"><span class="ppt-label">중간·기말 평가</span><span class="new-label">#실력 향상</span></div>
+    </div>
+
+    <!-- ✅ 이 3개 버튼/카운터는 반드시 slides div 바깥, slider div 안 -->
+    <button class="nav-btn prev">&#10094;</button>
+    <button class="nav-btn next">&#10095;</button>
+    <div class="slide-counter">1 / 4</div>
+  </div>
+
+  <h3>GIF 샘플</h3>
+  <div class="gif-container">
+    <img src="gif/video.gif">
+  </div>
+</section>
+
+<div style="text-align:center; margin:30px 0;">
+  <!-- 안내 텍스트 -->
+  <h2 style="margin-bottom:12px; font-size:24px; color:#000;">
+    🗨️ 제작진 라인업 & 한마디
+  <!-- GIF 이미지: 크게, 테두리/그림자 제거 -->
+  <div style="margin:0 auto; max-width:900px;">
+    <img src="images/producer.png" alt="제작자 라인업 GIF" style="width:100%; height:auto;">
+  <!-- 로고 슬라이드 -->
+  <div class="logo-slider">
+    <div class="logo-track">
+      <!-- 18개 로고, 9개씩 2줄 -->
+      <div class="logo-row">
+        <img src="logos/logo1.png" alt="로고1">
+        <img src="logos/logo2.png" alt="로고2">
+        <img src="logos/logo3.png" alt="로고3">
+        <img src="logos/logo4.png" alt="로고4">
+        <img src="logos/logo5.png" alt="로고5">
+        <img src="logos/logo6.png" alt="로고6">
+        <img src="logos/logo7.png" alt="로고7">
+        <img src="logos/logo8.png" alt="로고8">
+        <img src="logos/logo9.png" alt="로고9">
+      </div>
+      <div class="logo-row">
+        <img src="logos/logo10.png" alt="로고10">
+        <img src="logos/logo11.png" alt="로고11">
+        <img src="logos/logo12.png" alt="로고12">
+        <img src="logos/logo13.png" alt="로고13">
+        <img src="logos/logo14.png" alt="로고14">
+        <img src="logos/logo15.png" alt="로고15">
+        <img src="logos/logo16.png" alt="로고16">
+        <img src="logos/logo17.png" alt="로고17">
+        <img src="logos/logo18.png" alt="로고18">
+      </div>
+    </div>
+  </div>
+
+  <!-- 텍스트 슬라이드 -->
+  <div class="text-slider">
+    <div class="text-track">
+      <!-- 18개 텍스트, 6개씩 3줄 -->
+      <div class="text-row">
+        <div class="text-box">"너무 기대돼요!"</div>
+        <div class="text-box">제작진2 한마디</div>
+        <div class="text-box">제작진3 한마디</div>
+        <div class="text-box">제작진4 한마디</div>
+        <div class="text-box">제작진5 한마디</div>
+        <div class="text-box">제작진6 한마디</div>
+      </div>
+      <div class="text-row">
+        <div class="text-box">제작진7 한마디</div>
+        <div class="text-box">제작진8 한마디</div>
+        <div class="text-box">제작진9 한마디</div>
+        <div class="text-box">제작진10 한마디</div>
+        <div class="text-box">제작진11 한마디</div>
+        <div class="text-box">제작진12 한마디</div>
+      </div>
+      <div class="text-row">
+        <div class="text-box">제작진13 한마디</div>
+        <div class="text-box">제작진14 한마디</div>
+        <div class="text-box">제작진15 한마디</div>
+        <div class="text-box">제작진16 한마디</div>
+        <div class="text-box">제작진17 한마디</div>
+        <div class="text-box">제작진18 한마디</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 🔽 이벤트 안내 + GIF -->
+<div style="text-align:center; margin:50px 0;">
+  <!-- 안내 텍스트 -->
+  <h2 style="margin-bottom:12px; font-size:24px; color:#000;">
+    🎉 이벤트 안내
+  </h2>
+<!-- GIF 이미지: 크게, 테두리/그림자 제거 -->
+  <div style="margin:0 auto; max-width:900px;">
+    <img src="gif/event.gif" alt="보물 콘텐츠 GIF" style="width:100%; height:auto;">
+  </div>
+</div>
+
+<style>
+/* 로고 슬라이드 */
+.logo-slider { overflow:hidden; margin:30px auto; max-width:1000px; }
+.logo-track { display:flex; flex-direction:column; animation: slideRight 20s linear infinite; gap:10px; }
+.logo-row { display:flex; gap:10px; justify-content:flex-start; }
+.logo-row img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 8px;       /* 모서리 둥글게 */
+    border: 2px solid #444;   /* 사각형 테두리 */
+    padding: 4px;             /* 이미지와 테두리 사이 공간 */
+    background: #fff;         /* 테두리 배경 흰색 */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2); /* 선택 사항, 그림자 */
+}
+
+/* 텍스트 슬라이드 */
+.text-slider { overflow:hidden; margin:30px auto; max-width:1000px; }
+.text-track { display:flex; flex-direction:column; animation: slideLeft 25s linear infinite; gap:10px; }
+.text-row { display:flex; gap:10px; justify-content:flex-start; }
+.text-box { flex:1; min-width:150px; padding:12px; background:#f4f4f4; border:2px solid #444; border-radius:8px; text-align:center; font-size:14px; }
+
+/* 애니메이션 */
+@keyframes slideRight {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(50%); }
+}
+@keyframes slideLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* 로고 고정 크기 */
+.logo-slide img {
+  width:120px;
+  height:120px;
+  object-fit:contain;
+}
+
+/* 오른쪽 슬라이드 애니메이션 */
+@keyframes slide-right {
+  0% { transform:translateX(-50%); }
+  100% { transform:translateX(0); }
+}
+
+/* 왼쪽 슬라이드 애니메이션 */
+@keyframes slide-left {
+  0% { transform:translateX(0); }
+  100% { transform:translateX(-50%); }
+}
+
+/* 텍스트 박스 스타일 */
+.text-slide .text-box {
+  text-align:center;
+  font-weight:bold;
+  font-size:14px;
+}
+
+/* 슬라이드 숫자 카운터 (개념 수업관 전용) */
+.slider .slide-counter {
+  position: absolute;
+  bottom: 10px;
+  right: 15px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+}
+/* 슬라이드 숫자 카운터 (개념 수업관 전용) */
+.play-slider .slide-counter {
+  position: absolute;
+  bottom: 10px;
+  right: 15px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+}
+</style>
+<script>
+function scrollToSection(id){ 
+    const sec=document.getElementById(id); 
+    if(sec) sec.scrollIntoView({behavior:'smooth', block:'start'}); 
+}
+
+function initSliders(){
+  document.querySelectorAll('.slider').forEach(slider=>{
+    const slides=slider.querySelectorAll('.slide-wrapper');
+    const prevBtn=slider.querySelector('.prev');
+    const nextBtn=slider.querySelector('.next');
+    const counter=slider.querySelector('.slide-counter'); // 숫자 카운터
+    const tabButtonsContainer=slider.querySelector('.tab-buttons');
+    let current=0;
+
+    // ▶ 개념 수업관 슬라이드는 도트 네비 제거
+    const isConcept = slider.classList.contains('slider');
+    if(!isConcept && tabButtonsContainer){
+      tabButtonsContainer.innerHTML='';
+      slides.forEach((_,i)=>{
+        const btn=document.createElement('button');
+        btn.addEventListener('click',()=>{ current=i; updateSlide(); });
+        tabButtonsContainer.appendChild(btn);
+      });
+    }
+
+    const dots = tabButtonsContainer ? tabButtonsContainer.querySelectorAll('button') : [];
+
+    function updateSlide(){
+      slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+      dots.forEach((d,i)=>d.classList.toggle('active',i===current));
+      if(slides.length===1){ prevBtn.style.display='none'; nextBtn.style.display='none'; }
+      else { 
+        prevBtn.style.display=(current===0)?'none':'block'; 
+        nextBtn.style.display=(current===slides.length-1)?'none':'block'; 
+      }
+
+      // 숫자 카운터 표시 (개념 슬라이드 전용)
+      if(isConcept && counter){
+        counter.textContent = `${current+1} / ${slides.length}`;
+      }
+    }
+
+    prevBtn.addEventListener('click',()=>{ current=Math.max(0,current-1); updateSlide(); });
+    nextBtn.addEventListener('click',()=>{ current=Math.min(slides.length-1,current+1); updateSlide(); });
+    updateSlide();
+  });}
+
+/* 음악 플레이어 */
+const audio=document.getElementById('audio');
+const playBtn=document.getElementById('play-btn');
+const prevBtn=document.getElementById('prev-btn');
+const nextBtn=document.getElementById('next-btn');
+const progressBar=document.getElementById('progress-bar');
+const trackList=document.querySelectorAll('#track-list .track-btn');
+const trackThumb=document.getElementById('track-thumb');
+const trackTitle=document.getElementById('track-title');
+const trackSubtitle=document.getElementById('track-subtitle');
+const timeDisplay=document.getElementById('time-display');
+
+const tracks=[
+  {title:'두클래스X쏭해쌤 학습송', src:'music/track1.mp3', thumb:'music/thumb1.jpg', lyrics: '다같이 돌자 동네 한 바퀴<br>넌 어디까지 가봤니<br>너는 어떤 장소가 가장 마음에 드니<br>산, 강, 바다, 들판에 가 숨을 쉬어봐<br>콧구멍 오픈 싱그러운 공기 건강한 느낌<br>이래서 어른들이 캠핑을 하죠<br>월화수목금 공부하는 학교<br>하교하고 분식집 떡볶이 꿀맛<br>오예 순대도 추가<br>문구점 사장님은 좋겠다'},
+  {title:'두클래스X쏭해쌤 학습송', src:'music/track2.mp3', thumb:'music/thumb2.jpg', lyrics: '주변에서 많고 많은 장소<br>그 중에서 생활에 도움을 주는 장소<br>주민 전체에 도움을 주기 위해<br>국가가 운영하는 공공기관<br>그외의 사람들에 필요에 따라 장소들을 골라<br>산, 강, 하천 자연,<br>야구장, 영화관, 캠핑장, 공원에서<br>놀이 및 여가를 즐겨<br>학교, 도서관, 박물관 교육 활동<br>종합 운동장, 스포츠 센터'},
+  {title:'두클래스X쏭해쌤 학습송', src:'music/track3.mp3', thumb:'music/thumb3.jpg', lyrics: '다같이 돌자 동네 한 바퀴<br>넌 어디까지 가봤니<br>너는 어떤 장소가 가장 마음에 드니<br>산, 강, 바다, 들판에 가 숨을 쉬어봐<br>콧구멍 오픈 싱그러운 공기 건강한 느낌<br>이래서 어른들이 캠핑을 하죠<br>월화수목금 공부하는 학교<br>하교하고 분식집 떡볶이 꿀맛<br>오예 순대도 추가<br>문구점 사장님은 좋겠다'},
+  {title:'두클래스X쏭해쌤 학습송', src:'music/track4.mp3', thumb:'music/thumb4.jpg', lyrics: '주변에서 많고 많은 장소<br>그 중에서 생활에 도움을 주는 장소<br>주민 전체에 도움을 주기 위해<br>국가가 운영하는 공공기관<br>그외의 사람들에 필요에 따라 장소들을 골라<br>산, 강, 하천 자연,<br>야구장, 영화관, 캠핑장, 공원에서<br>놀이 및 여가를 즐겨<br>학교, 도서관, 박물관 교육 활동<br>종합 운동장, 스포츠 센터'},
+  {title:'두클래스X쏭해쌤 학습송', src:'music/track5.mp3', thumb:'music/thumb5.jpg', lyrics: '다같이 돌자 동네 한 바퀴<br>넌 어디까지 가봤니<br>너는 어떤 장소가 가장 마음에 드니<br>산, 강, 바다, 들판에 가 숨을 쉬어봐<br>콧구멍 오픈 싱그러운 공기 건강한 느낌<br>이래서 어른들이 캠핑을 하죠<br>월화수목금 공부하는 학교<br>하교하고 분식집 떡볶이 꿀맛<br>오예 순대도 추가<br>문구점 사장님은 좋겠다'},
+];
+let currentIndex=0;
+
+// <-- 여기서 기존 loadTrack() 함수 삭제 후
+const trackLyrics = document.getElementById('track-lyrics');
+function loadTrack(index) {
+  const track = tracks[index];
+  currentIndex = index;
+  audio.src = track.src;
+  trackTitle.textContent = track.title;
+  trackThumb.src = track.thumb;
+  trackLyrics.innerHTML = track.lyrics || '';  // 여기서 가사 업데이트
+}
+playBtn.addEventListener('click',()=>{
+  if(audio.paused){ audio.play(); playBtn.textContent='⏸️'; }
+  else{ audio.pause(); playBtn.textContent='▶️'; }
+});
+prevBtn.addEventListener('click',()=>{
+  currentIndex=(currentIndex-1+tracks.length)%tracks.length;
+  loadTrack(currentIndex);
+  audio.play();
+  playBtn.textContent='⏸️';
+});
+nextBtn.addEventListener('click',()=>{
+  currentIndex=(currentIndex+1)%tracks.length;
+  loadTrack(currentIndex);
+  audio.play();
+  playBtn.textContent='⏸️';
+});
+// 4️⃣ **트랙 버튼 클릭 이벤트** ← 여기 넣기
+trackList.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const index = parseInt(btn.dataset.index);
+    loadTrack(index);
+    audio.play();
+    playBtn.textContent = '⏸️';
+ // 🔹 여기서 버튼 활성화 처리
+    trackList.forEach(b => b.classList.remove('active')); // 모든 버튼 비활성화
+    btn.classList.add('active'); // 클릭한 버튼 활성화
+  });
+});
+
+function formatTime(sec){
+  if(isNaN(sec)) return "00:00";
+  const m=Math.floor(sec/60);
+  const s=Math.floor(sec%60);
+  return `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+}
+audio.addEventListener('timeupdate',()=>{
+  timeDisplay.textContent=`${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+  progressBar.value=(audio.currentTime/audio.duration)*100 || 0;
+});
+progressBar.addEventListener('input',()=>{
+  audio.currentTime=(progressBar.value/100)*audio.duration;
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  initSliders();
+  loadTrack(0);  // 트랙 로드
+});
+</script>
+
+</div>
+<!-- 🔽 좌측 플로팅 팝업 1 -->
+<div class="floating-popup" id="left-popup1">
+  <button class="popup-close">✖</button>
+  <a href="https://ele.douclass.com/textbooks/30050/509" target="_blank" class="popup-link">
+    <h4><br>22 개정 초등 사회</h4>
+    <p>3-2 교과서 자료실<br><br>바로가기➡️</p>
+  </a>
+</div>
+
+<!-- 🔽 좌측 플로팅 팝업 2 -->
+<div class="floating-popup" id="left-popup2">
+  <button class="popup-close">✖</button>
+  <a href="https://ele.douclass.com/textbooks/30051/511" target="_blank" class="popup-link">
+    <h4><br>22 개정 초등 사회</h4>
+    <p>4-2 교과서 자료실<br><br>바로가기➡️</p>
+  </a>
+</div>
+
+<style>
+/* 좌측 플로팅 팝업 */
+#left-popup1, #left-popup2 {
+  position: fixed;
+  top: 100px;
+  left: 20px;
+  width: 100px;
+  background: #fff;
+  color: #000;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 9999;
+  font-family: Arial, sans-serif;
+}
+
+#left-popup2 { top: 250px; } /* 아래쪽 위치 조정 */
+
+.floating-popup a.popup-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.floating-popup a.popup-link:hover {
+  background: #f0f0f0;
+  border-radius: 8px;
+}
+
+.floating-popup h4 { margin: 0 0 6px; font-size: 13px; font-weight: bold; }
+.floating-popup p { font-size: 12px; line-height: 1.3; }
+
+.popup-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  color: #888;
+}
+.popup-close:hover { color: #000; }
+
+/* 반응형 */
+@media(max-width:720px){
+  #left-popup1, #left-popup2 {
+    top: auto;
+    bottom: 100px;
+    left: 15px;
+    width: 160px;
+  }
+  #left-popup2 { bottom: 250px; }
+}
+</style>
+
+<script>
+// 닫기 버튼 기능 (기존 스크립트 재사용)
+document.querySelectorAll('.popup-close').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.parentElement.style.display = 'none';
+  });
+});
+</script>
+<!-- 🌍 플로팅 미니맵 -->
+<div id="mini-map">
+  <h4>MINI MAP</h4>
+  <div class="map-grid">
+    <div class="map-item" data-target="concept">
+      <div class="circle">
+        1
+        <span class="dot"></span>
+      </div>
+      <div class="label">차시<br>수업<br>ZONE</div>
+    </div>
+    <div class="map-item" data-target="play">
+      <div class="circle">
+        2
+        <span class="dot"></span>
+      </div>
+      <div class="label">활동<br>수업<br>ZONE</div>
+    </div>
+    <div class="map-item" data-target="integration">
+      <div class="circle">
+        3
+        <span class="dot"></span>
+      </div>
+      <div class="label">게임<br>/에듀테크<br>ZONE</div>
+    </div>
+    <div class="map-item" data-target="edutech">
+      <div class="circle">
+        4
+        <span class="dot"></span>
+      </div>
+      <div class="label">활동지<br>/학습지<br>ZONE</div>
+    </div>
+    <div class="map-item" data-target="worksheet">
+      <div class="circle">
+        5
+        <span class="dot"></span>
+      </div>
+      <div class="label">영상<br>자료<br>ZONE</div>
+    </div>
+    <div class="map-item" data-target="video">
+      <div class="circle">
+        6
+        <span class="dot"></span>
+      </div>
+      <div class="label">평가<br>자료<br>ZONE</div>
+    </div>
+  </div>
+  <button id="map-close">✖</button>
+</div>
+
+<style>
+/* 🎯 미니맵 전체 박스 */
+#mini-map {
+  position: fixed;
+  top: 100px;
+  right: 20px; left: auto;
+  width: 180px;
+  background: rgba(0, 0, 0, 0.9);
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  z-index: 9999;
+  font-family: 'Arial', sans-serif;
+}
+
+/* 상단 제목 */
+#mini-map h4 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #ddd;
+}
+
+/* 닫기 버튼 */
+#map-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: transparent;
+  color: #ccc;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+#map-close:hover { color: #fff; }
+
+/* 버튼 그리드 */
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 10px;
+}
+
+/* 각 항목 */
+.map-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* 번호 원형 버튼 */
+.map-item .circle {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(circle at center, #6bff6b, #2e7d32);
+  border: 2px solid #bdf5bd;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  font-weight: bold;
+  transition: all 0.2s;
+  box-shadow: 0 0 8px rgba(0,255,0,0.4);
+}
+
+/* 빨간 점 (현재 위치 표시용) */
+.circle .dot {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 7px;
+  height: 7px;
+  background: red;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(255,0,0,0.6);
+  display: none;
+}
+
+/* 하단 라벨 */
+.map-item .label {
+  font-size: 11px;
+  margin-top: 4px;
+  color: #eee;
+  line-height: 1.2;
+}
+
+/* hover 시 확대 */
+.map-item:hover .circle {
+  transform: scale(1.1);
+  background: radial-gradient(circle at center, #fff, #4caf50);
+}
+
+/* ✨ 현재 섹션 활성화 (빛나는 효과 + 점 표시) */
+.map-item.active .circle {
+  animation: glow 1.2s infinite alternate;
+  border-color: #fff;
+  background: radial-gradient(circle at center, #a7ff83, #1b5e20);
+  color: #000;
+}
+.map-item.active .dot {
+  display: block;
+  animation: pulse 1s infinite alternate;
+}
+
+/* 빛나는 애니메이션 */
+@keyframes glow {
+  from { box-shadow: 0 0 6px #00ff55, 0 0 10px #00ff55; }
+  to { box-shadow: 0 0 16px #66ff99, 0 0 22px #00ff99; }
+}
+
+/* 빨간 점 점멸 효과 */
+@keyframes pulse {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(1.4); opacity: 1; }
+}
+
+/* 반응형 - 작은 화면에서는 오른쪽 하단으로 */
+@media(max-width: 720px){
+  #mini-map {
+    left: auto;
+    right: 15px;
+    bottom: 20px;
+    top: auto;
+    width: 150px;
+  }
+/* 기존 미니맵 스타일 아래에 추가 */
+.floating-popup {
+  position: fixed;
+  top: 100px;
+  left: 20px;
+  width: 200px;
+  background: #fff;
+  color: #000;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 9999;
+  font-family: Arial, sans-serif;
+}
+
+#popup2 { top: 250px; }
+
+.floating-popup a.popup-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.floating-popup a.popup-link:hover {
+  background: #f0f0f0;
+  border-radius: 8px;
+}
+
+.floating-popup h4 { margin: 0 0 6px; font-size: 16px; font-weight: bold; }
+.floating-popup p { font-size: 14px; line-height: 1.3; }
+
+.popup-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  color: #888;
+}
+.popup-close:hover { color: #000; }
+}
+  /* 안내 텍스트 박스 */
+.info-box {
+  display: block;          /* ✅ 블록 요소로 바꾸기 */
+  margin: 20px auto;       /* ✅ 가로 가운데 정렬 */
+  background: #f4f4f4;
+  border: 2px solid #444;
+  border-radius: 12px;
+  padding: 10px 15px;
+  font-size: 16px;
+  color: #222;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  max-width: 60%;
+}
+/* 부모 요소에 텍스트 중앙 정렬 */
+#concept {
+  text-align: center;
+}
+  #play {
+    text-align: center;
+  }
+#integration {
+    text-align: center;
+  }
+#edutech {
+    text-align: center;
+  }
+#worksheet {
+    text-align: center;
+  }
+#video {
+    text-align: center;
+  }
+
+
+</style>
+
+<script>
+const mapItems = document.querySelectorAll('#mini-map .map-item');
+const miniMap = document.getElementById('mini-map');
+
+// 클릭 시 스크롤 이동 + active 처리
+mapItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const id = item.dataset.target;
+    const target = document.getElementById(id);
+    if (target) {
+      ignoreObserver = true; // IntersectionObserver 무시 시작
+      window.scrollTo({
+        top: target.offsetTop,
+        behavior: 'smooth'
+      });
+
+      // active 표시
+      mapItems.forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+
+      // 스크롤 끝난 뒤 다시 IntersectionObserver 적용
+      setTimeout(() => { ignoreObserver = false; }, 600);
+    }
+  });
+});
+
+// 🔴 수정된 IntersectionObserver
+let ignoreObserver = false;
+const observer = new IntersectionObserver(entries => {
+  if(ignoreObserver) return;
+
+  entries.forEach(entry => {
+    const id = entry.target.id;
+    const mapItem = document.querySelector(`.map-item[data-target="${id}"]`);
+    if(!mapItem) return;
+
+    // 화면 절반 이상 보일 때만 고려
+  if(entry.intersectionRatio > 0.3){
+  mapItems.forEach(i => i.classList.remove('active'));
+  mapItem.classList.add('active');
+} else {
+  mapItem.classList.remove('active');
+}
+  });
+}, { threshold: 0.3 });
+
+['concept','play','integration','edutech','worksheet','video'].forEach(id => {
+  const section = document.getElementById(id);
+  if(section) observer.observe(section);
+});
+
+['concept','play','integration','edutech','worksheet','video'].forEach(id => {
+  const section = document.getElementById(id);
+  if(section) observer.observe(section);
+});
+
+// 닫기 버튼
+document.getElementById('map-close').addEventListener('click', () => {
+  miniMap.style.display = 'none';
+});
+const mainVideo = document.getElementById('main-video');
+
+mainVideo.addEventListener('click', () => {
+  if(mainVideo.paused) {
+    mainVideo.play();
+  } else {
+    mainVideo.pause();
+  }
+});
+
+</script>
+</body>
+</html>
